@@ -1,0 +1,56 @@
+### Register a new user
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Arun Kumar",
+  "email": "arun@example.com",
+  "password": "password123",
+  "phone": "+91 9876543210"
+}
+
+### Login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "arun@example.com",
+  "password": "password123"
+}
+
+### Create Trip
+POST http://localhost:8080/api/trips
+Content-Type: application/json
+
+{
+  "tripName": "Goa Beach Trip",
+  "destination": "Goa",
+  "description": "4 days with friends",
+  "startDate": "2026-12-20",
+  "endDate": "2026-12-24"
+}
+
+### List Trips
+GET http://localhost:8080/api/trips
+
+### Add Expense (Equal Split)
+POST http://localhost:8080/api/trips/1/expenses
+Content-Type: application/json
+
+{
+  "description": "Beach Resort Dinner",
+  "amount": 4000.00,
+  "category": "FOOD",
+  "paidByUserId": 1,
+  "expenseDate": "2026-12-21",
+  "splitType": "EQUAL"
+}
+
+### Get Trip Balances
+GET http://localhost:8080/api/trips/1/balances
+
+### Get Settlement Suggestions
+GET http://localhost:8080/api/trips/1/settlements/suggestions
+
+### Dashboard Summary
+GET http://localhost:8080/api/dashboard

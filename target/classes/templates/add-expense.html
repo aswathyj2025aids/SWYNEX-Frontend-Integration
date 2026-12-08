@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Expense - TripSplit Friends</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <nav class="col-md-3 col-lg-2 d-md-block sidebar p-3">
+            <h5 class="text-white fw-bold mb-4">TripSplit Friends</h5>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activePage == 'dashboard'} ? 'active'" href="/dashboard">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activePage == 'trips'} ? 'active'" href="/trips">My Trips</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activePage == 'create-trip'} ? 'active'" href="/trips/create">Create Trip</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activePage == 'profile'} ? 'active'" href="/profile">User Profile</a>
+                </li>
+                <li class="nav-item mt-4">
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="btn btn-outline-light btn-sm w-100">Logout</button>
+                    </form>
+                </li>
+            </ul>
+        </nav>
+        <main class="col-md-9 ms-sm-auto col-lg-10 p-4">
+
+<h2 class="fw-bold mb-1">Add Expense</h2>
+<p class="text-muted mb-4" th:text="${trip.tripName}"></p>
+<div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+<div class="card stat-card p-4" style="max-width: 750px;">
+    <form th:action="@{'/trips/' + ${trip.id} + '/expenses/add'}" method="post">
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <input type="text" name="description" class="form-control" required placeholder="Lunch at hotel">
+        </div>
+        <div class="row g-3 mb-3">
+            <div class="col-md-4">
+                <label class="form-label">Amount (₹)</label>
+                <input type="number" step="0.01" min="0.01" name="amount" class="form-control" required placeholder="4000.00">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Category</label>
+                <select name="category" class="form-select" required>
+                    <option th:each="c : ${categories}" th:value="${c}" th:text="${c}">FOOD</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Expense Date</label>
+                <input type="date" name="expenseDate" class="form-control" required>
+            </div>
+        </div>
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Paid By</label>
+                <select name="paidByUserId" class="form-select" required>
+                    <option th:each="m : ${members}" th:value="${m.user.id}" th:text="${m.user.fullName}"></option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Split Type</label>
+                <select id="splitTypeSelect" name="splitType" class="form-select" required>
+                    <option th:each="st : ${splitTypes}" th:value="${st}" th:text="${st}">EQUAL</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="unequalInputs" class="d-none border rounded p-3 mb-3 bg-light">
+            <h6>Unequal Share Amounts (₹) — Must equal total amount</h6>
+            <div class="row g-2" th:each="m : ${members}">
+                <div class="col-md-6"><label class="form-label" th:text="${m.user.fullName}"></label></div>
+                <div class="col-md-6">
+                    <input type="number" step="0.01" min="0" th:name="'split_' + ${m.user.id}" class="form-control" placeholder="0.00">
+                </div>
+            </div>
+        </div>
+
+        <div id="percentageInputs" class="d-none border rounded p-3 mb-3 bg-light">
+            <h6>Percentage Shares (%) — Must sum to 100%</h6>
+            <div class="row g-2" th:each="m : ${members}">
+                <div class="col-md-6"><label class="form-label" th:text="${m.user.fullName}"></label></div>
+                <div class="col-md-6">
+                    <input type="number" step="0.01" min="0" max="100" th:name="'split_' + ${m.user.id}" class="form-control" placeholder="0.00">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Expense</button>
+        <a th:href="@{'/trips/' + ${trip.id} + '/expenses'}" class="btn btn-outline-secondary ms-2">Cancel</a>
+    </form>
+</div>
+
+        </main>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
