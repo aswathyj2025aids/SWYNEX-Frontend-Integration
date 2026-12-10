@@ -1,0 +1,282 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #faf8f4;
+  color: #202b43;
+}
+
+header {
+  display: none;
+}
+
+/* Login Layout */
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  background: #faf8f4;
+}
+
+/* Left Section */
+.login-left {
+  padding: 45px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: 25px;
+  font-weight: 750;
+  color: #23375b;
+}
+
+.welcome-text {
+  max-width: 480px;
+  margin: 45px 0 25px;
+}
+
+.tagline {
+  color: #e58b48;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.welcome-text h1 {
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1.15;
+  margin: 18px 0;
+  color: #23375b;
+}
+
+.welcome-text h1 span {
+  color: #e58b48;
+}
+
+.welcome-text p {
+  color: #727b8b;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.travel-image {
+  width: 100%;
+  height: 280px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.travel-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Right Section */
+.login-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px;
+  background: #f1ede5;
+}
+
+.login-card {
+  background: white;
+  width: 100%;
+  max-width: 420px;
+  padding: 45px 38px;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(35, 55, 91, 0.08);
+}
+
+.login-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #fff0df;
+  color: #e58b48;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 25px;
+  margin-bottom: 25px;
+}
+
+.login-card h2 {
+  color: #23375b;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.login-subtitle {
+  color: #8a909c;
+  margin-bottom: 30px;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.login-card label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #39445a;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #e1e4ea;
+  border-radius: 9px;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 8px;
+}
+
+.login-card input:focus {
+  border-color: #e58b48;
+}
+
+.login-card button {
+  background: #23375b;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.login-card button:hover {
+  background: #e58b48;
+}
+
+.login-footer {
+  text-align: center;
+  color: #9a9eaa;
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+/* Responsive */
+@media (max-width: 750px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .login-left {
+    padding: 30px 7%;
+  }
+
+  .welcome-text {
+    margin: 45px 0 25px;
+  }
+
+  .travel-image {
+    height: 180px;
+  }
+
+  .login-right {
+    padding: 30px 18px;
+  }
+}
+
+/* Dashboard */
+main {
+  max-width: 1000px;
+  margin: 35px auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.form-section,
+.trips-section {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.form-section h2,
+.trips-section h2 {
+  color: #23375b;
+  margin-bottom: 20px;
+}
+
+form:not(.login-card form) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+label {
+  font-size: 14px;
+  color: #555;
+}
+
+button {
+  padding: 13px;
+  background: #23375b;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.trip-card {
+  background: #faf8f4;
+  padding: 18px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border-left: 4px solid #e58b48;
+}
+
+.trip-card h3 {
+  margin-bottom: 10px;
+  color: #23375b;
+}
+
+.trip-card p {
+  margin: 6px 0;
+  color: #555;
+}
+
+@media (max-width: 700px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .login-footer span {
+    color: #f07836;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .login-footer span:hover {
+    text-decoration: underline;
+  }
+
+}

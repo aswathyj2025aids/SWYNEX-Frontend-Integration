@@ -80,30 +80,62 @@ public class ExpenseService {
         return toResponse(savedExpense);
     }
 
-    private void saveSplitsForExpense(Expense expense, Map<Long, BigDecimal> splitAmounts,
-                                        SplitType splitType, Map<Long, BigDecimal> rawInput) {
-        expenseSplitRepository.deleteAll(expenseSplitRepository.findByExpenseId(expense.getId()));
+
+    private void saveSplitsForExpense(
+            Expense expense,
+            Map<Long, BigDecimal> splitAmounts,
+            SplitType splitType,
+            Map<Long, BigDecimal> rawInput) {
+
+        // Remove existing splits through the Expense entity
+        expense.getSplits().clear();
+
+        // Ensure old split deletions happen before new inserts
+        expenseRepository.flush();
+
         BigDecimal total = expense.getAmount();
         int count = splitAmounts.size();
+
         for (Map.Entry<Long, BigDecimal> entry : splitAmounts.entrySet()) {
+
             User u = userService.getById(entry.getKey());
+
             ExpenseSplit es = new ExpenseSplit();
             es.setExpense(expense);
             es.setUser(u);
-            es.setShareAmount(ExpenseCalculationUtil.money(entry.getValue()));
-            if (splitType == SplitType.PERCENTAGE && rawInput != null && rawInput.containsKey(u.getId())) {
-                es.setSharePercentage(rawInput.get(u.getId()).setScale(2, RoundingMode.HALF_UP));
+            es.setShareAmount(
+                    ExpenseCalculationUtil.money(entry.getValue())
+            );
+
+            if (splitType == SplitType.PERCENTAGE
+                    && rawInput != null
+                    && rawInput.containsKey(u.getId())) {
+
+                es.setSharePercentage(
+                        rawInput.get(u.getId()).setScale(2, RoundingMode.HALF_UP)
+                );
+
             } else if (total.compareTo(BigDecimal.ZERO) > 0) {
+
                 BigDecimal pct = es.getShareAmount()
                         .multiply(BigDecimal.valueOf(100))
                         .divide(total, 2, RoundingMode.HALF_UP);
+
                 es.setSharePercentage(pct);
+
             } else {
-                es.setSharePercentage(BigDecimal.valueOf(100.0 / Math.max(1, count)).setScale(2, RoundingMode.HALF_UP));
+
+                es.setSharePercentage(
+                        BigDecimal.valueOf(100.0 / Math.max(1, count))
+                                .setScale(2, RoundingMode.HALF_UP)
+                );
             }
-            expenseSplitRepository.save(es);
+
+            // Add through the entity relationship
+            expense.getSplits().add(es);
         }
     }
+
 
     public List<ExpenseResponse> getTripExpenses(Long tripId, User currentUser) {
         tripService.getTripForMember(tripId, currentUser);
